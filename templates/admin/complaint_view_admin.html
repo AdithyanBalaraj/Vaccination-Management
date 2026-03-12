@@ -1,0 +1,40 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+<table class="container mt-5 table table-bordered">
+    <tr>
+        <th>Sl.No</th>
+        <th>User</th>
+        <th>Subject</th>
+        <th>Complaint</th>
+        <th>Date</th>
+        <th>Reply</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+        <th scope="row">{{forloop.counter}}</th>
+        <td>
+                {% if i.user.is_nurse == True %}
+                <p>Nurse</p>
+                 {% elif i.user.is_user == True %}
+                <p>User</p>
+                {% endif %}
+        </td>
+        <td>{{i.subject}}</td>
+        <td>{{i.complaint}}</td>
+        <td>{{i.date}}</td>
+        <td>
+            {% if i.reply == None %}
+            <a href="{% url 'complaint_reply' i.id %}">Reply Now</a>
+            {% else %}
+            {{i.reply}}
+            {% endif %}
+
+        </td>
+
+    </tr>
+    {% endfor %}
+
+
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'user/user_page.html' %}
+ {% block content %}
+
+{% for i in messages %}
+<div class="alert alert-primary" role="alert">
+    {{i}}
+</div>
+{% endfor %}
+
+<div class="container d-flex justify-content-center mt-3">
+
+
+<div class="card w-100 h-100" style="width: 18rem;">
+  <div class="card-body">
+    <img src="https://i.pinimg.com/736x/01/ce/18/01ce1828a93f1e7c116676d4b1487b73.jpg" class="card-img-top" alt="dashboard image">
+  </div>
+</div>
+</div>
+
+{% endblock %}

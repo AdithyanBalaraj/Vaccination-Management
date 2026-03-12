@@ -1,0 +1,43 @@
+{% extends 'user/user_page.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+<div class="m-5">
+    <form method="post" >
+  {% csrf_token %}
+
+    <div class="mb-3">
+  <label for="exampleFormControlInput9" class="form-label">Date</label>
+  <input type="text" class="form-control" id="exampleFormControlInput9" readonly value="{{data.date}}">
+</div>
+
+<div class="mb-3">
+  <label for="exampleFormControlInput0" class="form-label">Vaccine</label>
+  <input type="text" class="form-control" id="exampleFormControlInput0" readonly value="{{data.vaccine}}">
+</div>
+
+
+<div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">Start_Time</label>
+  <input type="text" class="form-control" id="exampleFormControlInput1" readonly value="{{data.start_time}}">
+</div>
+
+<div class="mb-3">
+  <label for="exampleFormControlInput2" class="form-label">End_Time</label>
+  <input type="text" class="form-control" id="exampleFormControlInput2" readonly value="{{data.end_time}}">
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Hospital</label>
+  <input type="text" class="form-control" id="exampleFormControlTextarea1" readonly value="{{data.hospital}}" ></input>
+
+</div>
+
+<div>
+  <button type="submit" class="btn btn-dark">Submit</button>
+</div>
+  </form>
+</div>
+
+
+{% endblock %}

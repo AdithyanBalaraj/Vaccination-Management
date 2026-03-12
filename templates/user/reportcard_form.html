@@ -1,0 +1,22 @@
+{% extends 'user/user_page.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+<div class="card m-5">
+  <h2 class="card-header">Vaccination Report Card</h2>
+  <div class="card-body">
+    <h3 class="card-text">Name: {{data.user.name}}</h3>
+    <h5>Hospital: {{data.schedule.hospital.name}}</h5>
+    <h5>Age: {{data.user.age}}</h5>
+    <h5>Place: {{data.user.place}}</h5>
+    <h5>Contact: {{data.user.contact}}</h5>
+    <h5>Vaccine: {{data.schedule.vaccine}}</h5>
+
+
+      <a href="{% url 'reportcard_view' data.id %}" class="btn btn-primary d-inline-block">Download</a>
+  </div>
+</div>
+
+
+{% endblock %}

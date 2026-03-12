@@ -1,0 +1,45 @@
+{% extends 'nurse/nurse_page.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+{% if data %}
+<table class="container mt-5 table table-bordered">
+    <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Vaccine</th>
+        <th>Hospital</th>
+        <th>Vaccinated</th>
+
+    </tr>
+
+    {% for i in data %}
+    <tr>
+        <td>{{i.user.name}}</td>
+        <td>{{i.schedule.date}}</td>
+        <td>{{i.schedule.start_time}}</td>
+        <td>{{i.schedule.end_time}}</td>
+        <td>{{i.schedule.vaccine.name}}</td>
+        <td>{{i.schedule.hospital.name}}</td>
+        <td class="d-flex">
+            {% if i.vaccinated == False %}
+              <a href="{% url 'vaccinated' i.id %}"> <button class="btn btn-primary me-3">Vaccinated</button></a>
+               <a href="{% url 'cancelled' i.id %}"><button class="btn btn-danger">cancelled</button></a>
+            {% elif i.vaccinated == True %}
+           <a><button class="btn btn-primary me-3">Vaccinated</button></a>
+            {% endif %}
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<h3 class="text-center mt-5">No results found</h3>
+
+
+{% endif %}
+
+
+{% endblock %}

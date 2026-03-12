@@ -1,0 +1,45 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+{% if data %}
+<table class="container mt-5 table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Start_Time</th>
+        <th>End_Time</th>
+        <th>Vaccine</th>
+        <th>Hospital</th>
+        <th>Update</th>
+        <th>Delete</th>
+
+
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.date}}</td>
+        <td>{{i.start_time}}</td>
+        <td>{{i.end_time}}</td>
+        <td>{{i.vaccine}}</td>
+        <td>{{i.hospital}}</td>
+        <td><a href="{% url 'schedule_update_admin' i.id %}"><button class="btn btn-dark">Update</button></a></td>
+        <td><a href="{% url 'schedule_delete_admin' i.id %}"><button class="btn btn-dark">Delete</button></a></td>
+
+
+
+    </tr>
+
+    {% endfor %}
+
+
+</table>
+{% else %}
+<h3 class="text-center mt-5">No results found</h3>
+
+
+{% endif %}
+
+
+
+{% endblock %}

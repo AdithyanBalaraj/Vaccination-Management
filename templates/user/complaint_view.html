@@ -1,0 +1,43 @@
+{% extends 'user/user_page.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+{% if data %}
+<table class="container mt-5 table table-bordered">
+    <tr>
+        <th>Subject</th>
+        <th>Complaint</th>
+        <th>Date</th>
+        <th>Reply</th>
+
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.subject}}</td>
+        <td>{{i.complaint}}</td>
+        <td>{{i.date}}</td>
+         <td>
+            {% if i.reply == None %}
+            <p>Not Replied</p>
+            {% else %}
+            {{i.reply}}
+            {% endif %}
+         </td>
+
+
+    </tr>
+
+    {% endfor %}
+
+
+</table>
+{% else %}
+<h3 class="text-center mt-5">No results found</h3>
+
+
+{% endif %}
+
+
+
+{% endblock %}

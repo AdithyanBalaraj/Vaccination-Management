@@ -1,0 +1,21 @@
+
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+
+<div class="container mt-4 d-flex justify-content-center align-items-center">
+<div class="card" style="width: 18rem;">
+    <div class="card-body text-center">
+     <h5 class="card-title">Are sure you want to delete this?</h5>
+        <div class="d-flex justify-content-center">
+            <a href="{% url 'cancel11' %}"><button class="btn btn-danger me-2">cancel</button></a>
+            <a href="{% url 'schedule_delete_admin_data' data.id %}" ><button type="submit" class="btn btn-primary">Delete</button></a>
+        </div>
+    </div>
+</div>
+</div>
+
+
+{% endblock %}

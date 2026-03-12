@@ -1,0 +1,67 @@
+{% extends 'user/user_page.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+{% if data %}
+<table class="container mt-5 table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Start_Time</th>
+        <th>End_Time</th>
+        <th>Vaccine</th>
+        <th>Hospital</th>
+        <th>Appointment Status</th>
+        <th>Vaccination Status</th>
+        <th>Report Card</th>
+
+
+
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.schedule.date}}</td>
+        <td>{{i.schedule.start_time}}</td>
+        <td>{{i.schedule.end_time}}</td>
+        <td>{{i.schedule.vaccine.name}}</td>
+        <td>{{i.schedule.hospital.name}}</td>
+            <td>
+            {% if i.status == 0 %}
+            <p>Approval Pending</p>
+            {% elif i.status == 1 %}
+           <p>Appointment Confirmed</p>
+                {% else %}
+                <p>Rejected</p>
+            {% endif %}
+
+        </td>
+        <td class="d-flex">
+            {% if i.vaccinated == True %}
+            <p class="me-3">Vaccinated</p>
+            {% else %}
+            <p>Vaccination cancelled</p>
+            {% endif %}
+        </td>
+        <td>
+            {% if i.vaccinated == True %}
+            <a href="{% url 'reportcard_form' i.id %}"><button class="btn btn-dark">Report card</button></a>
+            {% else %}
+            <p>No Report card Found</p>
+            {% endif %}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+
+</table>
+{% else %}
+<h3 class="text-center mt-5">No results found</h3>
+
+
+{% endif %}
+
+
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+<div>
+    <form method="get">
+            <div class="d-flex mt-3 float-end mb-3 me-3">
+                {{nurseFilter.form}}
+                <button type="submit" class="btn btn-dark ms-3 me-3">Search</button>
+               <a href="{% url 'nurse_view' %}" class="btn btn-dark">Reset</a>
+            </div>
+    </form>
+</div>
+<table class="mt-5 table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Place</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Hospital</th>
+        <th>Update</th>
+        <th>Delete</th>
+        </tr>
+            {% for i in data %}
+        <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.place}}</td>
+        <td>{{i.contact}}</td>
+        <td>{{i.email}}</td>
+        <td>{{i.hospital}}</td>
+
+        <td><a href="{% url 'nurse_update' i.id %}"><button class="btn btn-dark">Update</button></a></td>
+        <td><a href="{% url 'nurse_delete' i.id %}"><button class="btn btn-dark" onclick="return confirm('Are you sure you want to delete ')">Delete</button></a></td>
+
+    </tr>
+    {% endfor %}
+
+
+</table>
+
+{% endblock %}

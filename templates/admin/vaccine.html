@@ -1,0 +1,38 @@
+
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+
+<section class="p-3 p-md-4 p-xl-5">
+  <div class="container">
+    <div class="card border-light-subtle shadow-sm">
+      <div class="row g-0">
+        <div class="col-12 col-md-6">
+          <img class="img-fluid rounded-start w-100 h-100 object-fit-cover" loading="lazy" src="https://i.pinimg.com/736x/2f/27/07/2f2707a81d0875fc00f1e68a1f90816e.jpg" alt="BootstrapBrain Logo">
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="card-body p-3 p-md-4 p-xl-5">
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-5">
+                  <h2 class="h3">Add Vaccine</h2>
+                </div>
+              </div>
+            </div>
+            <form method="post" enctype="multipart/form-data">
+         {% csrf_token %}
+            {{form|crispy}}
+         <button type="submit" class="btn btn-dark">Submit</button>
+        </form>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

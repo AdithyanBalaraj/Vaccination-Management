@@ -1,0 +1,40 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+<div>
+    <form method="get">
+            <div class="d-flex mt-3 float-end mb-3 me-3">
+                {{vaccineFilter.form}}
+                <button type="submit" class="btn btn-dark ms-3 me-3">Search</button>
+               <a href="{% url 'vaccine_view' %}" class="btn btn-dark">Reset</a>
+            </div>
+    </form>
+</div>
+<table class="mt-5 table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Uses</th>
+        <th>image</th>
+        <th>Update</th>
+        <th>Delete</th>
+
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.description}}</td>
+        <td>{{i.uses}}</td>
+        <td><img src="{{i.image.url}}" alt="img" width="100px" height="100px"></td>
+        <td><a href="{% url 'vaccine_update' i.id %}"><button class="btn btn-dark">Update</button></a></td>
+        <td><a href="{% url 'vaccine_delete' i.id %}"><button class="btn btn-dark" >Delete</button></a></td>
+
+
+    </tr>
+    {% endfor %}
+
+
+</table>
+
+{% endblock %}

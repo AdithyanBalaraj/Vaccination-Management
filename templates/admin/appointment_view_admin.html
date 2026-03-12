@@ -1,0 +1,52 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+{% if data %}
+<table class="container mt-5 table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Start_Time</th>
+        <th>End_Time</th>
+        <th>Vaccine</th>
+        <th>Hospital</th>
+        <th colspan="2">Status</th>
+
+
+
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.schedule.date}}</td>
+        <td>{{i.schedule.start_time}}</td>
+        <td>{{i.schedule.end_time}}</td>
+        <td>{{i.schedule.vaccine.name}}</td>
+        <td>{{i.schedule.hospital.name}}</td>
+        <td class="d-flex">
+            {% if i.status == 0 %}
+              <a href="{% url 'appointment_approve' i.id %}"> <button class="btn btn-primary me-3">Approved</button></a>
+               <a href="{% url 'appointment_reject' i.id %}"><button class="btn btn-danger">Rejected</button></a>
+            {% elif i.status == 1 %}
+           <a><button class="btn btn-primary me-3">Approved</button></a>
+                {% else %}
+               <a><button class="btn btn-danger">Rejected</button></a>
+            {% endif %}
+
+        </td>
+
+
+
+
+    </tr>
+
+    {% endfor %}
+
+
+</table>
+{% else %}
+<h3 class="text-center mt-5">No results found</h3>
+
+
+{% endif %}
+{% endblock %}

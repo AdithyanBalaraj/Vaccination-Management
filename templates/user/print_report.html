@@ -1,0 +1,27 @@
+<html>
+<head>
+    <title>Report</title>
+</head>
+<body>
+
+
+
+<div class="card m-5 d-flex justify-content-center">
+  <h2 class="card-header">Vaccination Report Card</h2>
+  <div class="card-body">
+    <h3 class="card-text">Name: {{report.user.name}}</h3>
+    <h5>Hospital: {{report.schedule.hospital.name}}</h5>
+    <h5>Age: {{report.user.age}}</h5>
+    <h5>Place: {{report.user.place}}</h5>
+    <h5>Contact: {{report.user.contact}}</h5>
+    <h5>Vaccine: {{report.schedule.vaccine}}</h5>
+
+  </div>
+</div>
+
+<script>
+    window.print();
+</script>
+
+</body>
+</html>

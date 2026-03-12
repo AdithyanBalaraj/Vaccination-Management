@@ -1,0 +1,22 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+
+<div class="d-flex justify-content-center mt-5">
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+     <h5 class="card-title">Update Page </h5>
+        <form method="post" enctype="multipart/form-data">
+         {% csrf_token %}
+            {{up_form|crispy}}
+         <button type="submit" class="btn btn-dark">Submit</button>
+        </form>
+
+
+
+  </div>
+</div>
+</div>
+
+{% endblock %}

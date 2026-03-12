@@ -1,0 +1,33 @@
+{% extends 'admin/admin.html' %}
+ {% block content %}
+{% load crispy_forms_tags %}
+
+<form method="post">
+  {% csrf_token %}
+<div class="mb-3">
+  <label for="exampleFormControlInput0" class="form-label">Date</label>
+  <input type="text" class="form-control" id="exampleFormControlInput0" readonly value="{{data.date}}">
+</div>
+
+
+<div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">Subject</label>
+  <input type="text" class="form-control" id="exampleFormControlInput1" readonly value="{{data.subject}}">
+</div>
+
+<div class="mb-3">
+  <label for="exampleFormControlInput2" class="form-label">Complaint</label>
+  <input type="text" class="form-control" id="exampleFormControlInput2" readonly value="{{data.complaint}}">
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Reply</label>
+  <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" name="reply"></textarea>
+
+</div>
+
+<div>
+  <button type="submit" class="btn btn-dark">Submit</button>
+</div>
+  </form>
+
+{% endblock %}
