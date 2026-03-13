@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
-from vaccineapp.forms import ComplaintForm,PatientForm
+from vaccineapp.forms import ComplaintForm, PatientForm, LoginForm
 from vaccineapp.models import Complaint, VaccineSchedule, Appointment, Patient
 
 
@@ -18,6 +18,23 @@ def complaint_form(request):
             messages.info(request, 'Complaint successfully registered')
             return redirect('user_dashboard')
     return render (request, 'user/complaint_form.html', {'form': form})
+
+
+def user_registration(request):
+    user_form = LoginForm()
+    patient_form = PatientForm()
+    if request.method == 'POST':
+        user_form = LoginForm(request.POST)
+        patient_form = PatientForm(request.POST)
+        if user_form.is_valid() & patient_form.is_valid():
+            user = user_form.save(commit=False)
+            user.is_user = True
+            user.save()
+            patient = patient_form.save(commit=False)
+            patient.user = user
+            patient.save()
+            return redirect('home_page')
+    return render(request, 'user/user_registration.html', {'user_form': user_form,'patient_form': patient_form})
 
 
 

@@ -9,6 +9,7 @@ urlpatterns = [
     path('user_page',views.user_page,name='user_page'),
     path('nurse_page',views.nurse_page,name='nurse_page'),
     path('hospital',admin_views.hospital_form,name='hospital_form'),
+    path('user_register',user_views.user_registration,name='user_register'),
     path('nurse_registration',nurse_views.nurse_registration,name='nurse_registration'),
     path('nurse',admin_views.nurse_form,name='nurse_form'),
     path('user',admin_views.patient_form,name='user_form'),

@@ -22,7 +22,11 @@ def schedule_add(request):
         return render(request, 'nurse/schedule_add.html', {'form': form})
 
 def schedule_view(request):
-    data = VaccineSchedule.objects.all()
+
+    nurse = Nurse.objects.get(user=request.user)
+
+    data = VaccineSchedule.objects.filter(hospital=nurse.hospital)
+
     return render(request, 'nurse/schedule_view.html', {'data': data})
 
 def schedule_update(request,id):
@@ -52,7 +56,7 @@ def complaint_form_nurse(request):
             obj.user = u
             obj.save()
             messages.info(request, 'Complaint successfully registered')
-            return redirect('user_dashboard')
+            return redirect('nurse_dashboard1')
     return render (request, 'nurse/complaint_form_nurse.html', {'form': form})
 
 
